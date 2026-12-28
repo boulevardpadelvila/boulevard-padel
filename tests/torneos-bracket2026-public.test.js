@@ -97,3 +97,18 @@ test("Público 2026: diseño de eliminatorias unificado, ganador por ID y podio 
  assert.match(css,/\.bp26-public__podium-item--gold \.bp26-public__podium-name\{font-size:1\.4rem\}/);
  assert.doesNotMatch(js,/\.rpc\(|\.insert\(|\.update\(|\.delete\(/);
 });
+
+test("La web y el Admin sirven Supabase local sin riesgo de bloqueo jsDelivr",()=>{
+  const fs=require("node:fs"),crypto=require("node:crypto");
+  const vendor=read("vendor/supabase-js-2.121.0.umd.js");
+  const sum=read("vendor/supabase-js-2.121.0.umd.js.sha256").trim().split(/\s+/)[0];
+  assert.equal(crypto.createHash("sha256").update(vendor).digest("hex"),sum);
+  for(const name of ["index.html","admin/index.html"]){
+    const html=read(name);
+    const ref=name.startsWith("admin/")?"../vendor/":"vendor/";
+    const expected=ref+"supabase-js-2.121.0.umd.js";
+    assert.ok(html.includes('src="'+expected+'"'),name);
+    assert.ok(html.indexOf(expected)<html.indexOf("supabase-config.js"),name);
+    assert.doesNotMatch(html,/cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2/);
+  }
+});
