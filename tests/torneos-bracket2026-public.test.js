@@ -103,7 +103,7 @@ test("La web y el Admin sirven Supabase local sin riesgo de bloqueo jsDelivr",()
   const vendor=read("vendor/supabase-js-2.121.0.umd.js");
   const sum=read("vendor/supabase-js-2.121.0.umd.js.sha256").trim().split(/\s+/)[0];
   assert.equal(crypto.createHash("sha256").update(vendor).digest("hex"),sum);
-  for(const name of ["index.html","admin/index.html"]){
+  for(const name of ["index.html","admin/index.html","reservar.html"]){
     const html=read(name);
     const ref=name.startsWith("admin/")?"../vendor/":"vendor/";
     const expected=ref+"supabase-js-2.121.0.umd.js";
