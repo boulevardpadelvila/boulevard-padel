@@ -449,3 +449,18 @@ test("Público 2026: semifinales, final y podio en cuadro compacto legible",asyn
   assert.ok(mobile.pageWidth<=mobile.viewport+2,JSON.stringify(mobile));
   await page.close();
 });
+
+test("Supabase local inicia en Chromium sin depender de CDN externo",async()=>{
+  const page=await browser.newPage();
+  await page.setContent("<!doctype html><html><head></head><body></body></html>");
+  await page.addScriptTag({path:src("vendor/supabase-js-2.121.0.umd.js")});
+  const sdk=await page.evaluate(()=>({
+    loaded:typeof window.supabase?.createClient==="function",
+    client:typeof window.supabase?.createClient==="function"
+      ? window.supabase.createClient("https://example.supabase.co","sb_publishable_demo").auth
+      : null
+  }));
+  assert.equal(sdk.loaded,true);
+  assert.ok(sdk.client);
+  await page.close();
+});
