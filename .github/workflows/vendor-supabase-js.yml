@@ -1,0 +1,48 @@
+name: Preparar biblioteca Supabase local (version fija)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vendor-supabase-js.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Descargar versión fijada y verificar bundle UMD
+        shell: bash
+        run: |
+          set -euo pipefail
+          WORK="$RUNNER_TEMP/bp-supabase-vendor"
+          mkdir -p "$WORK" vendor
+          npm --prefix "$WORK" install --no-save --ignore-scripts --no-audit --no-fund @supabase/supabase-js@2.121.0
+          SRC="$WORK/node_modules/@supabase/supabase-js/dist/umd/supabase.js"
+          test -s "$SRC"
+          grep -q 'supabase' "$SRC"
+          cp "$SRC" vendor/supabase-js-2.121.0.umd.js
+          sha256sum vendor/supabase-js-2.121.0.umd.js > vendor/supabase-js-2.121.0.umd.js.sha256
+          node --check vendor/supabase-js-2.121.0.umd.js
+      - name: Guardar biblioteca versionada en main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add vendor/supabase-js-2.121.0.umd.js vendor/supabase-js-2.121.0.umd.js.sha256
+          if git diff --staged --quiet; then
+            echo 'Biblioteca ya disponible sin cambios'
+          else
+            git commit -m 'build: incluir biblioteca Supabase 2.121.0 local y verificada'
+            git push origin HEAD:main
+          fi
