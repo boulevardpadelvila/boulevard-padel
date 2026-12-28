@@ -463,3 +463,10 @@ Tras cada etapa importante comprobada: actualizar SOLO este resumen (fecha, conf
 ## 2026-11-17 — Diseño de eliminatorias unificado Admin/público
 - Sitio público 2026 alineado con Admin: dos tarjetas por fila, una en móvil, final centrada, parejas centradas, resultado y ganadores oficiales en la misma franja, podio oro/plata con campeones destacados. Solo lectura para los jugadores. Grillas de grupos sin cambios.
 - Commit funcional `c70d897`; CI Node 290/290, cero fallas. Pendiente validación visual en navegador y sincronización laptop. Sin modificaciones en Supabase ni lógica deportiva; respaldo automático continúa suspendido.
+
+
+## 2026-12-28 — Corrección de carga del SDK Supabase (Admin PC de Martín)
+- Incidencia confirmada en la PC de Martín: recurso externo jsDelivr bloqueado por desafío de Cloudflare `403/cf-mitigated: challenge` al cargar como script, dejando «Verificando acceso…». En otras máquinas el Admin funciona.
+- Se fijó `@supabase/supabase-js@2.121.0` y se aloja localmente en `vendor/` con SHA256. Admin y página pública lo sirven desde el propio dominio de Cloudflare Pages; ninguna modificación de Supabase ni datos operativos.
+- CI GitHub Actions run `52296681098`: **291/291 pruebas Node y PostgreSQL 17 descartable aprobados**, incluyendo comprobación del SDK en Chromium. **Falta confirmación de login real en el equipo de Martín y publicación efectiva Cloudflare**. Sincronización laptop pendiente.
+- Respaldo automático externo sigue suspendido a pedido del usuario.
