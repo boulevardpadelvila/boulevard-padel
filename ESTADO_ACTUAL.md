@@ -470,3 +470,8 @@ Tras cada etapa importante comprobada: actualizar SOLO este resumen (fecha, conf
 - Se fijó `@supabase/supabase-js@2.121.0` y se aloja localmente en `vendor/` con SHA256. Admin y página pública lo sirven desde el propio dominio de Cloudflare Pages; ninguna modificación de Supabase ni datos operativos.
 - CI GitHub Actions run `52296681098`: **291/291 pruebas Node y PostgreSQL 17 descartable aprobados**, incluyendo comprobación del SDK en Chromium. **Falta confirmación de login real en el equipo de Martín y publicación efectiva Cloudflare**. Sincronización laptop pendiente.
 - Respaldo automático externo sigue suspendido a pedido del usuario.
+
+
+## 2026-12-28 — SDK Supabase local también en turnero público
+- Usuario confirmó que el **Admin ya funciona** en la PC de Martín tras la reparación de SDK local. El turnero de `reservar.html` seguía bloqueado con 403 de jsDelivr: se corrigió para importar `vendor/supabase-js-2.121.0.umd.js` como Admin y home.
+- Prueba automatizada comprueba ahora los tres HTML y el orden SDK/configuración. Sin cambios en Supabase, reservas, permisos ni lógica del turnero. Pendiente confirmar carga de días/horarios del turnero en la PC de Martín tras despliegue.
